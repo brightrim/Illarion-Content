@@ -1,0 +1,109 @@
+-- Illarion Server
+-- 
+-- This program is free software: you can redistribute it and/or modify it under
+-- the terms of the GNU Affero General Public License as published by the Free
+-- Software Foundation, either version 3 of the License, or (at your option) any
+-- later version.
+-- 
+-- This program is distributed in the hope that it will be useful, but WITHOUT
+-- ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+-- FOR A PARTICULAR PURPOSE.  See the GNU Affero General Public License for more
+-- details.
+-- 
+-- You should have received a copy of the GNU Affero General Public License
+-- along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+name = "Michelle Ravenheart"
+race = human
+sex = female
+position = 703, 308, 0
+direction = south
+job = "Guildmaster of the Explorer's Guild"
+
+language = common
+language = human
+defaultLanguage = common
+autointroduce = on
+wrongLangDE = "#me schaut verwirrt."
+wrongLangUS = "#me looks around in confusion."
+
+hairID = 7
+beardID = 0
+colorHair = 69, 69, 69
+colorSkin = 240, 175, 130
+itemHead = 0
+itemChest = 1446
+itemCoat = 2416
+itemMainHand = 0
+itemSecondHand = 0
+itemHands = 1469
+itemTrousers = 1499
+itemShoes = 1519
+
+-- Help
+"Help" -> inform("[Game Help] This NPC is Michelle Ravenheart, the guildmaster of the Explorer's guild. Keywords: Quest.")
+"Hilfe" -> inform("[Spielhilfe] Dieser NPC ist Michelle Ravenheart, GERMAN TRANSLATION. Schlüsselwörter: Aufgabe.")
+
+-- General speech
+english, "Hiho", "Hallo", "Hey", "Greeb", "Hello", "Greet", "Hail", "Good day", "Good morning", "Good evening", "Good night" -> "Be greeted.", "Be greeted in the name of Malachín."
+"Hiho", "Hallo", "Hey", "Greeb", "Gruß", "Grüss", "Gruss", "Guten Morgen", "Guten Tag", "Guten Abend", "Gute Nacht", "Mahlzeit", "Tach", "Moin", "Mohltied" -> "Malachín zum Gruße.", "Seid gegrüßt."
+
+"Farewell", "Bye", "Fare well", "See you", "Farebas" -> "May your explorations be successful!", "I wish you luck in your future explorative endeavours!"
+"Tschüß", "Tschüss", "Wiedersehen", "Gehab wohl", "Farebba" -> "GERMAN TRANSLATION", "GERMAN TRANSLATION"
+
+"How are you", "How feel", "How do you do" -> "I'm doing wonderful, thank you!"
+"Wie geht", "Wie fühlst", "Wie ist es ergangen", "Wie Befind" -> "GERMAN TRANSLATION"
+
+"your name", "who are you", "who art thou" -> "I am Michelle Ravenheart, the guildmaster of the Explorer's Guild! You might know my grandfather, the previous guildmaster!"
+"ihr name", "dein name", "wer bist du", "wer seid ihr", "wie heißt", "wie heisst" -> "GERMAN TRANSLATION"
+
+--Quests
+-- Loads of quests will be added here when the new explorer system is put in place
+
+english, "quest", "mission","test" -> "I have nothing for you now, but once the guild is done placing the new explorer stones I will! Aren't you excited? New exploration awaits! "
+"quest", "mission","test" -> "GERMAN TRANSLATIONS"
+
+-- Small talk: The talk here should focus on possible questions. Feel free to add more!
+
+"my name", "I am" -> "Yes! I've heard about you! You're that aspiring new explorer, aren't you? Wait... You aren't? Oh. Well, you should be. Carry on, then."
+"mein Name" -> "GERMAN TRANSLATION"
+
+-- Faction
+english, "Elvaine", "Morgan", "archmage" -> "The archmage? I've always wondered what it would be like to be an archmage. Can you imagine how easy exploring would be if you could teleport around everywhere?"
+"Elvaine", "Morgan", "Erzmagier" -> "GERMAN TRANSLATION"
+english, "Runewick" -> "Runewick! Even the towns themselves have a lot to explore! Did you know there's an underground temple to Tanora there? It's not that big, but still..."
+"Runewick" -> ""
+english, "Valerio", "Guilianni", "Don" -> "The Don! How I envy him! With that amount of money, you could hire people to map out all of Illarion... and beyond!"
+"Valerio", "Guilianni", "Don" -> "GERMAN TRANSLATION"
+english, "Galmair" -> "Galmair! You know, if you follow the bridge to the west of here, you can reach there relatively safely! Not the other towns though, for those I suggest using the teleporter."
+"Galmair" -> "GERMAN TRANSLATION"
+english, "rosaline", "edwards", "Queen" -> "Have you ever met the queen? I saw her once when visiting the palace with my grandfather, back when he was the guildmaster and I was just a little girl!"
+"rosaline", "edwards", "Königin" -> "GERMAN TRANSLATION"
+english, "Cadomyr" -> "Oh yes, the city of Cadomyr! Did you know that in the palace, if you cross the river there is a hidden temple to Tanora? Be careful not to carry too many things, though, or the river might just sweep you away!"
+"Cadomyr" -> "GERMAN TRANSLATION"
+
+-- Gods - use the triggers of the god the NPC worships or fights
+"god" -> " The gods? Well, I for one pray to Malachín!"
+"Gott", "Götter" -> "GERMAN TRANSLATION"
+
+english, "Malachin", "Malachín" -> "I am a follower of Malachín! Isn't the exploration and mapping out of the realms and their creatures a kind of hunt? "
+"Malachin", "Malachín" -> "GERMAN TRANSLATION"
+
+-- Catching typical NPC phrases
+"sell", "buy", "wares", "price", "trade", "purchase"  -> "Oh, I'm not a merchant!"
+"kauf", "waren", "preis", "Handel", "veräußer", "veräusser", "erwerb"  -> "GERMAN TRANSLATION"
+"tell", "tale" -> "Did you know there are rumours of a hidden garden of Ushara somewhere underground? It's said to be around the northern part of the big bridge to the east of here, somewhere!"
+"erzähl was", "erzähl etwas" -> "GERMAN TRANSLATION"
+
+-- Last catch: Think about keywords the player might say and that are not caught until here
+english, "Michelle", "Ravenheart"-> "Yes?", "How can I help you?"
+"Michelle", "Ravenheart" -> "Ja?", "GERMAN TRANSLATION"
+
+-- Cycle Texts
+-- more to be added relating to the new explorer systems when they are in
+cycletext "GERMAN TRANSLATION", "#me scribbles something down on a note."
+cycletext "GERMAN TRANSLATION", "#me looks around with a look of eager anticipation."
+cycletext "GERMAN TRANSLATION", "I really hope my grandfather would be proud of my efforts! What? No, no. He isn't dead, he's just off starting a new Explorer Guild's branch elsewhere!"
+cycletext "GERMAN TRANSLATION", "Would this work..? Maybe I should place them here instead."
+cycletext "GERMAN TRANSLATION", "If only I could inspect a dragon up close..."
+cycletext "GERMAN TRANSLATION", "What would grandfather do... No no, Michelle you are your own woman. Think for yourself!"
