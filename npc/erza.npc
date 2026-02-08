@@ -1,0 +1,81 @@
+-- Illarion Server
+-- 
+-- This program is free software: you can redistribute it and/or modify it under
+-- the terms of the GNU Affero General Public License as published by the Free
+-- Software Foundation, either version 3 of the License, or (at your option) any
+-- later version.
+-- 
+-- This program is distributed in the hope that it will be useful, but WITHOUT
+-- ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+-- FOR A PARTICULAR PURPOSE.  See the GNU Affero General Public License for more
+-- details.
+-- 
+-- You should have received a copy of the GNU Affero General Public License
+-- along with this program.  If not, see <http://www.gnu.org/licenses/>.
+------------------------------------------------------------------------------
+
+name = "Erza"
+race = human
+sex = female
+position = 715, 308, 0
+direction = south
+
+language = common
+language = human
+defaultLanguage = common
+autointroduce = on
+
+wrongLangDE = "#me blickt dich verwirrt an."
+wrongLangUS = "#me looks at you in confusion."
+hairID = 1
+beardID = 0
+colorSkin = 245, 180, 137
+colorHair = 123, 62, 9
+itemHead = 0
+itemChest = 849
+itemCoat = 2384
+itemMainHand = 0
+itemHands = 0
+itemTrousers = 824
+itemShoes = 53
+
+-- GERMAN TRANSLATIONS NEEDED FOR ALL OF THE BELOW
+
+-- Help
+"help" -> inform("[Game Help] This NPC is Erza the hairdresser. Here are some useful keywords for interacting with her: hair, cut, trim, polish, shave")
+
+-- Hairdresser functionality
+
+"hair", "cut", "trim", "polish", "shave" -> hairdresser
+
+"sell", "buy", "wares", "price", "trade", "purchase" -> "I am no merchant, but perhaps I can interest you in one of my other services?", hairdresser
+
+"kauf", "waren", "preis", "Handel", "veräußer", "veräusser", "erwerb" -> "", hairdresser
+
+english, "quest", "mission", "task", "adventure", "order"  -> "I don't have any tasks for you... Unless you would like the task of paying in exchange for one of my services?", hairdresser
+
+"Auftrag", "Aufgabe", "Abenteuer", "Befehl", "quest", "mission" -> "", hairdresser
+
+-- General speech
+
+"hello","greet","hi", "greebas" -> "Hello there! Fancy a haircut?", "Greetings! Perhaps a shave is in order?"
+
+"Fare", "Bye", "Take care", "See you", "Farebas" -> "Goodbye! Come pay me- I mean, see me again soon!"
+
+english, "name", "who" -> "Me? Who am I? Only THE best hairdresser around, that's who! Erza's the name. Would you like a haircut?"
+"name", "wer bist" -> ""
+
+-- Cycle texts
+cycletext "", "#me sharpens a pair of scissors."
+cycletext "", "#me cleans a comb."
+cycletext "", "Get your hair cut today for only 2 gold, what a steal!"
+cycletext "", "Want to try a new hair colour? Is your bear greying? Look no further, I have the dyes for you! At the low low cost of 1 gold coin!"
+cycletext "", "Are your scales dull and lacking in luster? Come over here and I will polish them for you!"
+cycletext "", "Got some hairs on your upper lip that you want to hide from your husband? Or maybe some hairy legs? Do I have the solution for you!"
+cycletext "", "#me sighs. ''Maybe I should've become a tailor like my mother.''"
+cycletext "", "I'll show those numpties! Kicking me out of hairdressing school? And for what, slicing a couple of throats!? How was I supposed to know a razor was that sharp! That is on them!"
+cycletext "", "#me looks around carefully before sneakily withdrawing a piece of cheese from behind the nearby mirror to snack on."
+cycletext "", "Do you want to look pretty for the next wine festival in Cadomyr? Look no further, help is here!"
+cycletext "", "Have you got romantic dinner plans in Runewick's kitchen, or perhaps a picnic in the forest? Come here and I will make it so you look your best!"
+cycletext "", "Afraid of freezing to death in the cold snow of Galmair? Try my new hair growth remedy to get another layer of warmth on your head to protect you!"
+cycletext "", "Looking for a shave? Come over, come over! I promise it has been at least three months since I last slit someone's throat by accident!"

@@ -14,18 +14,20 @@ details.
 You should have received a copy of the GNU Affero General Public License along
 with this program.  If not, see <http://www.gnu.org/licenses/>.
 ]]
--- INSERT INTO triggerfields VALUES (715,309,0,'triggerfield.hairdresser');
+local class = require("base.class")
+local consequence = require("npc.base.consequence.consequence")
+local npc_base_hairdresser = require("npc.base.hairdresser")
 
-local hairdresser = require("npc.hairdresser")
+local _hairdresser_helper
 
-local M = {}
+local hairdresser = class(consequence,
+function(self)
+    consequence:init(self)
+    self["perform"] = _hairdresser_helper
+end)
 
-function M.MoveFromField(char)
-    hairdresser.payErza(char)
+function _hairdresser_helper(self, npcChar, player)
+    npc_base_hairdresser.initiateService(player, npcChar)
 end
 
-function M.MoveToField(char)
-    hairdresser.resetDialog()
-end
-
-return M
+return hairdresser
