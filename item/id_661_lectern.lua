@@ -14,17 +14,13 @@ details.
 You should have received a copy of the GNU Affero General Public License along
 with this program.  If not, see <http://www.gnu.org/licenses/>.
 ]]
-local lookat = require("base.lookat")
-local ranklist = require("base.ranklist")
-local gm_lectern = require("gm.gm_lectern")
 
--- UPDATE items SET itm_script='item.id_661_lectern' WHERE itm_id IN (661, 660);
+local lookat = require("base.lookat")
+local gm_lectern = require("gm.gm_lectern")
+local common = require("base.common")
+local exploration = require("exploration.items.book")
 
 local M = {}
-
-local function isRanklistLocation(pos)
-    return pos == position(138, 551, 0) or pos == position(358, 217, 0) or pos == position(960, 791, 0)
-end
 
 function M.UseItem(user, sourceItem)
 
@@ -33,8 +29,8 @@ function M.UseItem(user, sourceItem)
         return
     end
 
-    if isRanklistLocation(sourceItem.pos) then
-        ranklist.getRanklist(user, "explorerRanklist", true)
+    if sourceItem.pos == exploration.pos then
+        exploration.explorerGuildBookUseItem(user, sourceItem)
     end
 
     if (user:getQuestProgress(539) == 5) and sourceItem.pos == position(613, 188, -3) then --OK, the player does the quest 3
@@ -52,9 +48,11 @@ function M.UseItem(user, sourceItem)
 end
 
 function M.LookAtItem(user, sourceItem)
-    if isRanklistLocation(sourceItem.pos) then
-        lookat.SetSpecialDescription(sourceItem, "Rangliste der Entdeckergilde.", "Ranklist of the explorer guild")
+    if sourceItem.pos == exploration.pos then
+        lookat.name = common.GetNLS(user,"","Explorer's Guild Book")
+	    lookat.description = common.GetNLS(user, "", "A large book containing the archived knowledge of the Explorer's Guild")
     end
+
     return lookat.GenerateLookAt(user, sourceItem, lookat.NONE)
 end
 

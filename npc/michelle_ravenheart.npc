@@ -57,10 +57,20 @@ english, "Hiho", "Hallo", "Hey", "Greeb", "Hello", "Greet", "Hail", "Good day", 
 "your name", "who are you", "who art thou" -> "I am Michelle Ravenheart, the guildmaster of the Explorer's Guild! You might know my grandfather, the previous guildmaster!"
 "ihr name", "dein name", "wer bist du", "wer seid ihr", "wie heißt", "wie heisst" -> "GERMAN TRANSLATION"
 
---Quests
--- Loads of quests will be added here when the new explorer system is put in place
+--Quiz rewards
+queststatus(4101) = 5, english, "quest", "mission", "test" -> queststatus(4101) = 6, inform("[Quest Completed] Michelle Ravenheart rewards you with a special trophy and some coins for your accomplishments!"),"You answered everything correctly? I never had any doubts in you. Here, take this figurine as a trophy of your feat: The archmage himself posed for it!" ,item(4229, 1, 999), money + 5000
+queststatus(4101) = 5, "quest", "mission", "test" -> queststatus(4101) = 6, inform("GERMAN TRANSLATION"), "GERMAN TRANSLATION", item(4229, 1, 999), money + 5000
 
-english, "quest", "mission","test" -> "I have nothing for you now, but once the guild is done placing the new explorer stones I will! Aren't you excited? New exploration awaits! "
+--Quiz start quests
+queststatus(4101) = 3, english, "quest", "mission", "test" -> queststatus(4101) = 4, "Oh yes, I heard that you found all the marker stones in Runewick City! I've already prepared a quiz for you, you can find it at the lectern next to me. Once you've successfully completed it, you can return to me for a reward!"
+queststatus(4101) = 3, "quest", "mission","test" -> queststatus(4101) = 4, "GERMAN TRANSLATION"
+
+--Quiz in progress quests
+queststatus(4101) = 4, english, "quest", "mission", "test" ->"You haven't completed your quiz yet, come back to see me when you have."
+queststatus(4101) = 4, "quest", "mission","test" ->  "GERMAN TRANSLATION"
+
+-- Catch-all when currently implemented quests are done or you aren't qualified
+english, "quest", "mission","test" -> "I have nothing for you right now. I might if you find more marker stones, though! The guild is working hard to place new ones as we speak, so hang in there if you think you've found them all!"
 "quest", "mission","test" -> "GERMAN TRANSLATIONS"
 
 -- Small talk: The talk here should focus on possible questions. Feel free to add more!

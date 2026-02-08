@@ -32,7 +32,7 @@ local drinks = require("item.drinks")
 local food = require("item.food")
 local customPotion = require("alchemy.base.customPotion")
 local check = require("gm.items.distanceCheckAndLog")
-
+local exploration = require("exploration.core.utility")
 
 local M = {}
 
@@ -2131,7 +2131,7 @@ function M.UseItem(user, SourceItem)
 
 
     -- First check for mode change
-    local modes = {"Items", "Weather", "Factions", "Spawnpoint", "Special Item Creation", "Script Variables","Teleporter","Harbours", "Portals", "Potions","Property Management","Apply Persistence For Properties[Warning: Server-lag]"}
+    local modes = {"Items", "Weather", "Factions", "Spawnpoint", "Special Item Creation", "Script Variables","Teleporter","Harbours", "Portals", "Potions","Property Management","Apply Persistence For Properties[Warning: Server-lag]", "Check for missing marker stones"}
     local cbSetMode = function (dialog)
         if (not dialog:getSuccess()) then
             return
@@ -2166,6 +2166,10 @@ function M.UseItem(user, SourceItem)
             utility.setPersistenceForProperties()
             user:inform("Persistence has been applied to all tile coordinates entailed in the properties list. This only needs to be done once whenever new properties have been added to the list.")
             log("Persistence script has completed its run.")
+        elseif index == 13 then
+            user:inform("Checking for missing marker stones.")
+            exploration.checkForAndUpdateStonePlacements()
+            user:inform("Check for marker stones completed.")
         end
     end
     local sd = SelectionDialog("Set mode of this ceiling trowel", "To which mode you want to change?", cbSetMode)
